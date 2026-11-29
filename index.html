@@ -514,6 +514,8 @@
       </div>
     </div>
     <div class="wa-top-actions no-print">
+      <span id="save-indicator" style="font-size:0.76rem; color:#a7f3d0; align-self:center; margin-right:0.25rem;">💾 Guardado automático</span>
+      <button class="btn-top" onclick="openProgressModal()">📊 Mi Progreso</button>
       <button class="btn-top highlight" onclick="openShareModal()">Compartir con Compañeros</button>
       <button class="btn-top" onclick="toggleAllSolutions()">Ver/Ocultar Soluciones</button>
       <button class="btn-top" onclick="window.print()">Imprimir / PDF</button>
@@ -615,6 +617,38 @@
 </aside>
 
 <main id="app-main"></main>
+
+<!-- Progress Modal -->
+<div id="progress-modal" class="modal-backdrop" onclick="if(event.target===this) closeProgressModal()">
+  <div class="modal-card" style="max-width:660px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>📊 Mi Progreso Multi-Día</h3>
+      <button class="btn-wa-secondary" onclick="closeProgressModal()">✕</button>
+    </div>
+    <p style="font-size:0.86rem; color:#475569; margin:0.35rem 0 0.75rem;">
+      Tu avance (respuestas, código Python, calificaciones y simulaciones) se <b>guarda automáticamente en este navegador</b> cada vez que escribes o calificas, para que puedas cerrar el enlace y continuar otro día exactamente donde te quedaste.
+    </p>
+    <div id="progress-summary-body"></div>
+    <div class="share-box">
+      <b>Respaldar o pasar tu progreso a otro dispositivo (celular ↔ computadora)</b>
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.5rem;">
+        <button class="btn-wa-primary" onclick="downloadProgressJson()">⬇ Descargar respaldo (.json)</button>
+        <button class="btn-wa-secondary" onclick="copyProgressCode()">📋 Copiar código de progreso</button>
+        <label class="btn-wa-secondary" style="display:inline-flex; align-items:center; gap:0.3rem;">
+          ⬆ Cargar .json <input type="file" accept=".json" style="display:none;" onchange="importProgressFile(this)">
+        </label>
+      </div>
+      <div style="display:flex; gap:0.45rem; margin-top:0.5rem; flex-wrap:wrap;">
+        <input type="text" id="import-code-input" class="wa-input" style="flex:1; min-width:200px;" placeholder="Pega aquí un código de progreso para restaurar...">
+        <button class="btn-wa-green" onclick="importProgressCode()">Restaurar código</button>
+      </div>
+      <div id="progress-io-msg" style="font-size:0.79rem; color:#15803d; margin-top:0.35rem;"></div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-top:0.6rem;">
+      <button class="btn-wa-secondary" style="color:#b91c1c; border-color:#fca5a5;" onclick="resetAllProgress()">🗑 Reiniciar todo mi progreso</button>
+    </div>
+  </div>
+</div>
 
 <!-- Share Modal -->
 <div id="share-modal" class="modal-backdrop" onclick="if(event.target===this) closeShareModal()">
@@ -1978,12 +2012,28 @@ let state = {
   pyEval: {},
   pyRunOut: {},
   allSolsOpen: false,
-  drawerOpen: false
+  drawerOpen: false,
+  lastSavedAt: null
 };
 let timerInterval = null;
 
+function updateSaveIndicator() {
+  const el = document.getElementById('save-indicator');
+  if (!el) return;
+  if (!state.lastSavedAt) {
+    el.textContent = '💾 Guardado automático activo';
+    return;
+  }
+  const d = new Date(state.lastSavedAt);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  el.textContent = `💾 Guardado · ${hh}:${mm}`;
+}
+
 function saveState() {
+  state.lastSavedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSaveIndicator();
 }
 
 function loadState() {
@@ -3086,6 +3136,158 @@ function renderAll() {
 }
 
 // ==============================================================================
+// PROGRESS SUMMARY & MULTI-DAY BACKUP / RESTORE
+// ==============================================================================
+function getProgressPayload() {
+  return {
+    v: 3,
+    savedAt: state.lastSavedAt || Date.now(),
+    subject: state.subject,
+    activeTabs: state.activeTabs,
+    answers: state.answers,
+    graded: state.graded,
+    simConfigs: state.simConfigs,
+    simFinished: state.simFinished,
+    pyCode: state.pyCode,
+    pyEval: state.pyEval
+  };
+}
+
+function applyProgressPayload(payload) {
+  if (!payload || typeof payload !== 'object' || !payload.answers) {
+    throw new Error('Formato de respaldo inválido.');
+  }
+  state.subject = payload.subject || state.subject;
+  if (payload.activeTabs) state.activeTabs = Object.assign(state.activeTabs, payload.activeTabs);
+  state.answers = payload.answers || {};
+  state.graded = payload.graded || {};
+  state.simConfigs = payload.simConfigs || {};
+  state.simFinished = payload.simFinished || {};
+  if (payload.pyCode) state.pyCode = Object.assign(state.pyCode, payload.pyCode);
+  state.pyEval = payload.pyEval || {};
+  saveState();
+  renderAll();
+}
+
+function encodeProgressCode(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+function decodeProgressCode(code) {
+  const bin = atob(code.trim());
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function jumpToExam(subj, tabId) {
+  state.subject = subj;
+  state.activeTabs[subj] = tabId;
+  saveState();
+  closeProgressModal();
+  renderAll();
+}
+
+function openProgressModal() {
+  const body = document.getElementById('progress-summary-body');
+  const groups = [
+    { subj: 'fisica', label: '⚛️ Física (F1025B)', list: PHYSICS_EXAMS },
+    { subj: 'calculo', label: '∫ Cálculo (MA1054)', list: CALCULUS_EXAMS },
+    { subj: 'python', label: '🐍 Programación (Python)', list: PYTHON_DATA.exams }
+  ];
+  let html = '';
+  if (state.lastSavedAt) {
+    html += `<div style="font-size:0.8rem; color:#15803d; margin-bottom:0.6rem;">✓ Último guardado automático: <b>${new Date(state.lastSavedAt).toLocaleString()}</b></div>`;
+  }
+  groups.forEach(g => {
+    const done = g.list.filter(ex => (g.subj === 'python' ? state.pyEval[ex.id] : state.graded[ex.id]));
+    const avg = done.length ? Math.round(done.reduce((s, ex) => s + (g.subj === 'python' ? state.pyEval[ex.id].pct : state.graded[ex.id].pct), 0) / done.length) : 0;
+    html += `
+      <div class="share-box" style="margin:0.55rem 0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
+          <b>${g.label}</b>
+          <span style="font-size:0.8rem; color:#334155;">Completados: <b>${done.length}/${g.list.length}</b>${done.length ? ` · Promedio: <b>${avg}%</b>` : ''}</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.45rem;">
+          ${g.list.map(ex => {
+            const res = g.subj === 'python' ? state.pyEval[ex.id] : state.graded[ex.id];
+            const hasWork = g.subj === 'python'
+              ? Boolean((state.pyCode[ex.id] || '').trim())
+              : ex.problems.some(p => p.parts.some(pt => (state.answers[pt.id] || '').toString().trim() !== ''));
+            const bg = res ? (res.pct >= 70 ? '#dcfce7' : '#fee2e2') : (hasWork ? '#e0f2fe' : '#fff');
+            const bd = res ? (res.pct >= 70 ? '#4ade80' : '#f87171') : (hasWork ? '#38bdf8' : '#cbd5e1');
+            const badge = res ? ` (${res.pct}%)` : (hasWork ? ' (en progreso)' : '');
+            return `<button class="preset-btn" style="background:${bg}; border-color:${bd}; font-size:0.77rem;" onclick="jumpToExam('${g.subj}','${ex.id}')">${ex.tab}${badge}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  });
+  body.innerHTML = html;
+  document.getElementById('progress-io-msg').textContent = '';
+  document.getElementById('progress-modal').classList.add('open');
+}
+
+function closeProgressModal() {
+  document.getElementById('progress-modal').classList.remove('open');
+}
+
+function downloadProgressJson() {
+  const blob = new Blob([JSON.stringify(getProgressPayload(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'progreso_simulador_examenes.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  document.getElementById('progress-io-msg').textContent = '✓ Archivo de respaldo descargado.';
+}
+
+function copyProgressCode() {
+  const code = encodeProgressCode(getProgressPayload());
+  navigator.clipboard?.writeText(code);
+  document.getElementById('import-code-input').value = code;
+  document.getElementById('progress-io-msg').textContent = '✓ Código de progreso copiado al portapapeles.';
+}
+
+function importProgressCode() {
+  const raw = document.getElementById('import-code-input').value.trim();
+  if (!raw) return;
+  try {
+    const obj = decodeProgressCode(raw);
+    applyProgressPayload(obj);
+    openProgressModal();
+    document.getElementById('progress-io-msg').textContent = '✓ ¡Progreso restaurado correctamente!';
+  } catch (e) {
+    alert('El código de progreso no es válido.');
+  }
+}
+
+function importProgressFile(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      applyProgressPayload(JSON.parse(reader.result));
+      openProgressModal();
+      document.getElementById('progress-io-msg').textContent = '✓ ¡Archivo de progreso restaurado!';
+    } catch (e) {
+      alert('No se pudo leer el archivo .json de progreso.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllProgress() {
+  if (!confirm('¿Seguro que quieres borrar todas tus respuestas, códigos Python y calificaciones guardadas?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ==============================================================================
 // SHARING HELPERS
 // ==============================================================================
 function openShareModal(simId, mins) {
@@ -3140,6 +3342,7 @@ function downloadSelfCopy() {
 
 loadState();
 renderAll();
+updateSaveIndicator();
 </script>
 </body>
 </html>
