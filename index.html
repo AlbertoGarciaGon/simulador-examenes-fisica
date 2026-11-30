@@ -1963,36 +1963,177 @@ if (typeof module !== "undefined") module.exports = { evalCalcExpr, gradeCalcPar
 
 const PHYSICS_FORMULARIO_HTML = `
   <div class="wa-summary-card">
-    <h2 style="margin:0 0 0.35rem; color:var(--wa-navy);">Formulario Oficial del Examen Departamental · Física (F1025B)</h2>
-    <p class="wa-meta">Incluye las fórmulas de la 1ra y 2da Parte, además de Impulso (g = 9.8 m/s²).</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <div>
+        <h2 style="margin:0 0 0.25rem; color:var(--wa-navy);">Formulario Oficial para F1025B · Examen Departamental AD2026</h2>
+        <p class="wa-meta">Tecnológico de Monterrey · Incluye exactamente la <b>Parte I</b> y la <b>Parte II</b> oficiales del examen.</p>
+      </div>
+      <span class="wa-topic-tag" style="font-size:0.84rem;">g = 9.8 m/s²</span>
+    </div>
   </div>
-  <div class="formula-grid">
-    <div class="formula-card">
-      <h3>1. Vectores y Cinemática</h3>
-      <ul>
-        <li><b>Componentes 2D:</b> Aₓ = A cos θ, Aᵧ = A sen θ; |A| = √(Aₓ² + Aᵧ²); θ = atan2(Aᵧ, Aₓ)</li>
-        <li><b>Producto escalar:</b> A · B = AₓBₓ + AᵧBᵧ = |A||B| cos φ</li>
-        <li><b>MRUA:</b> v_f = v₀ + a t &nbsp;|&nbsp; Δx = v₀t + ½ a t² &nbsp;|&nbsp; v_f² = v₀² + 2aΔx</li>
-        <li><b>Tiro Parabólico:</b> x = vₓ₀t; y = y₀ + vᵧ₀t − ½gt²; vᵧ = vᵧ₀ − gt</li>
-      </ul>
+
+  <!-- PARTE I -->
+  <div class="wa-summary-card" style="border-left:5px solid #003865;">
+    <h3 style="margin:0 0 0.85rem; color:#003865; font-size:1.15rem; border-bottom:2px solid #e2e8f0; padding-bottom:0.4rem;">
+      Formulario para F1025B · Parte I (Generales, Vectores, Cinemática y Dinámica)
+    </h3>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h3>Generales y Vectores</h3>
+        <p style="margin:0 0 0.5rem;"><b>Generales:</b> &nbsp; <i>g</i> = 9.8 m/s²</p>
+        <p style="margin:0 0 0.35rem;"><b>1. Componentes, magnitud y ángulo de un vector A = A<sub>x</sub> î + A<sub>y</sub> ĵ:</b></p>
+        <div style="text-align:center; margin:0.4rem 0;">
+          <svg viewBox="0 0 210 120" style="max-width:200px; height:auto;">
+            <line x1="25" y1="95" x2="185" y2="95" stroke="#475569" stroke-width="1.4" marker-end="url(#arrD)"/>
+            <line x1="35" y1="108" x2="35" y2="12" stroke="#475569" stroke-width="1.4" marker-end="url(#arrD)"/>
+            <text x="188" y="99" class="svg-sm">x</text><text x="39" y="18" class="svg-sm">y</text><text x="22" y="106" class="svg-sm">O</text>
+            <line x1="35" y1="95" x2="145" y2="25" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arrR)"/>
+            <line x1="145" y1="95" x2="145" y2="25" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,2"/>
+            <path d="M 65 95 A 30 30 0 0 0 60 79" fill="none" stroke="#334155" stroke-width="1.2"/>
+            <text x="66" y="88" class="svg-sm">θ</text>
+            <text x="78" y="54" class="svg-lbl" fill="#b91c1c">A</text>
+            <text x="150" y="64" class="svg-sm" fill="#b91c1c">Aᵧ</text>
+            <text x="86" y="109" class="svg-sm" fill="#b91c1c">Aₓ</text>
+          </svg>
+        </div>
+        <ul>
+          <li><i>A<sub>x</sub></i> = <i>A</i> cos(θ) &nbsp;|&nbsp; <i>A<sub>y</sub></i> = <i>A</i> sen(θ)</li>
+          <li><i>A</i> = |<b>A</b>| = √(<i>A<sub>x</sub></i>² + <i>A<sub>y</sub></i>²) &nbsp;|&nbsp; θ = tan<sup>−1</sup>(|<i>A<sub>y</sub></i>| / |<i>A<sub>x</sub></i>|)</li>
+        </ul>
+        <p style="margin:0.5rem 0 0.25rem;"><b>2. Resultante de la suma de dos vectores A y B:</b></p>
+        <ul>
+          <li><b>R</b> = <b>A</b> + <b>B</b> = (<i>A<sub>x</sub></i> + <i>B<sub>x</sub></i>)î + (<i>A<sub>y</sub></i> + <i>B<sub>y</sub></i>)ĵ</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <h3>Cinemática</h3>
+        <p style="margin:0 0 0.35rem;"><b>1. Movimiento rectilíneo uniformemente acelerado (MRUA):</b></p>
+        <ul>
+          <li><i>v<sub>xf</sub></i> = <i>v<sub>xi</sub></i> + <i>a<sub>x</sub> t</i></li>
+          <li><i>v<sub>x,avg</sub></i> = (<i>v<sub>xi</sub></i> + <i>v<sub>xf</sub></i>) / 2</li>
+          <li><i>x<sub>f</sub></i> = <i>x<sub>i</sub></i> + ½(<i>v<sub>xi</sub></i> + <i>v<sub>xf</sub></i>)<i>t</i></li>
+          <li><i>x<sub>f</sub></i> = <i>x<sub>i</sub></i> + <i>v<sub>xi</sub> t</i> + ½<i>a<sub>x</sub> t</i>²</li>
+          <li><i>v<sub>xf</sub></i>² = <i>v<sub>xi</sub></i>² + 2<i>a<sub>x</sub></i>(<i>x<sub>f</sub></i> − <i>x<sub>i</sub></i>)</li>
+        </ul>
+        <p style="margin:0.65rem 0 0.35rem;"><b>2. Tiro parabólico:</b></p>
+        <div style="text-align:center; margin:0.35rem 0;">
+          <svg viewBox="0 0 260 110" style="max-width:250px; height:auto;">
+            <line x1="20" y1="92" x2="245" y2="92" stroke="#475569" stroke-width="1.3"/>
+            <path d="M 35 92 Q 130 5 225 92" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="35" y1="92" x2="72" y2="55" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
+            <text x="54" y="54" class="svg-sm" fill="#dc2626">vᵢ</text>
+            <line x1="130" y1="48" x2="165" y2="48" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrB)"/>
+            <text x="115" y="34" class="svg-sm" fill="#334155">vᵧ = 0 en cima</text>
+            <line x1="195" y1="22" x2="195" y2="44" stroke="#334155" stroke-width="1.6" marker-end="url(#arrD)"/>
+            <text x="200" y="36" class="svg-sm">g</text>
+          </svg>
+        </div>
+        <ul>
+          <li><i>v<sub>xi</sub></i> = <i>v<sub>i</sub></i> cos(θ<sub>i</sub>) &nbsp;|&nbsp; <i>v<sub>yi</sub></i> = <i>v<sub>i</sub></i> sen(θ<sub>i</sub>)</li>
+          <li><b>Altura máxima:</b> &nbsp; <i>h</i> = <i>v<sub>i</sub></i>² sen²(θ<sub>i</sub>) / (2<i>g</i>)</li>
+          <li><b>Alcance horizontal:</b> &nbsp; <i>R</i> = <i>v<sub>i</sub></i>² sen(2θ<sub>i</sub>) / <i>g</i></li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <h3>Dinámica</h3>
+        <p style="margin:0 0 0.35rem;"><b>1. Segunda ley de Newton:</b></p>
+        <ul>
+          <li>∑<i>F<sub>x</sub></i> = <i>m a<sub>x</sub></i> &nbsp;;&nbsp;&nbsp; ∑<i>F<sub>y</sub></i> = <i>m a<sub>y</sub></i></li>
+        </ul>
+        <p style="margin:0.55rem 0 0.35rem;"><b>2. Peso:</b></p>
+        <ul>
+          <li><i>F<sub>g</sub></i> = <i>m g</i></li>
+        </ul>
+        <p style="margin:0.55rem 0 0.35rem;"><b>3. Fuerzas de Fricción:</b></p>
+        <div style="text-align:center; margin:0.35rem 0;">
+          <svg viewBox="0 0 240 112" style="max-width:230px; height:auto;">
+            <line x1="30" y1="92" x2="225" y2="92" stroke="#475569" stroke-width="1.4" marker-end="url(#arrD)"/>
+            <line x1="30" y1="92" x2="30" y2="12" stroke="#475569" stroke-width="1.4" marker-end="url(#arrD)"/>
+            <line x1="30" y1="92" x2="112" y2="25" stroke="#b91c1c" stroke-width="2.2"/>
+            <path d="M 112 25 Q 120 58 135 58 L 210 58" fill="none" stroke="#b91c1c" stroke-width="2.2"/>
+            <line x1="112" y1="25" x2="112" y2="92" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="12" y="20" class="svg-sm">|f|</text><text x="218" y="104" class="svg-sm">F</text>
+            <text x="48" y="105" class="svg-sm">Estática</text><text x="142" y="105" class="svg-sm">Cinética</text>
+            <text x="138" y="49" class="svg-sm" fill="#b91c1c">fₖ = μₖ n</text>
+          </svg>
+        </div>
+        <ul>
+          <li><i>f<sub>s</sub></i> ≤ μ<sub>s</sub> <i>n</i> &nbsp;|&nbsp; <i>f<sub>k</sub></i> = μ<sub>k</sub> <i>n</i></li>
+        </ul>
+      </div>
     </div>
-    <div class="formula-card">
-      <h3>2. Dinámica (2da Ley de Newton)</h3>
-      <ul>
-        <li><b>2da Ley:</b> ∑Fₓ = m aₓ, &nbsp; ∑Fᵧ = m aᵧ</li>
-        <li><b>Peso y fricción:</b> w = m g; &nbsp; f_s ≤ μ_s n; &nbsp; f_k = μ_k n</li>
-        <li><b>Plano inclinado (θ):</b> w_∥ = mg sen θ; &nbsp; w_⊥ = mg cos θ</li>
-      </ul>
-    </div>
-    <div class="formula-card">
-      <h3>3. Trabajo, Energía y Momento</h3>
-      <ul>
-        <li><b>Trabajo:</b> W = F·d = F d cos φ &nbsp;|&nbsp; <b>Gráfica Fₓ vs x:</b> W = Área bajo la curva</li>
-        <li><b>Energías:</b> K = ½mv²; U_g = mgh; U_s = ½kx²</li>
-        <li><b>Teorema W–K y Conservación:</b> W_neto = ΔK; &nbsp; Eᵢ + W_nc = E_f</li>
-        <li><b>Momento lineal e Impulso:</b> p = mv; &nbsp; J = ∫F dt = Δp = F_prom Δt</li>
-        <li><b>Colisión elástica 1D (v₂ᵢ=0):</b> v₁f = [(m₁−m₂)/(m₁+m₂)]v₁ᵢ; v₂f = [2m₁/(m₁+m₂)]v₁ᵢ</li>
-      </ul>
+  </div>
+
+  <!-- PARTE II -->
+  <div class="wa-summary-card" style="border-left:5px solid #006d84;">
+    <h3 style="margin:0 0 0.85rem; color:#006d84; font-size:1.15rem; border-bottom:2px solid #e2e8f0; padding-bottom:0.4rem;">
+      Formulario para F1025B · Parte II (Trabajo y Energía, Momento Lineal y Colisiones 1D)
+    </h3>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h3>Trabajo y Energía</h3>
+        <p style="margin:0 0 0.35rem;"><b>1. Trabajo hecho por una Fuerza constante sobre una partícula:</b></p>
+        <div style="text-align:center; margin:0.35rem 0;">
+          <svg viewBox="0 0 230 95" style="max-width:210px; height:auto;">
+            <line x1="15" y1="70" x2="215" y2="70" stroke="#64748b" stroke-width="2"/>
+            <rect x="45" y="42" width="38" height="28" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+            <rect x="145" y="42" width="38" height="28" fill="#fde68a" stroke="#b45309" stroke-width="1.4" opacity="0.5"/>
+            <line x1="64" y1="42" x2="112" y2="14" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
+            <line x1="64" y1="42" x2="115" y2="42" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="92" y="38" class="svg-sm">θ</text><text x="114" y="18" class="svg-sm" fill="#1d4ed8">F</text>
+            <line x1="64" y1="82" x2="164" y2="82" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrD)"/>
+            <text x="108" y="92" class="svg-sm">Δr</text>
+          </svg>
+        </div>
+        <ul>
+          <li><i>W</i> = <i>F</i> Δ<i>r</i> cos θ = <b>F</b> · Δ<b>r</b></li>
+        </ul>
+        <p style="margin:0.55rem 0 0.35rem;"><b>2. Trabajo hecho por una fuerza variable sobre una partícula:</b></p>
+        <div style="text-align:center; margin:0.3rem 0;">
+          <svg viewBox="0 0 220 92" style="max-width:200px; height:auto;">
+            <path d="M 45 72 L 45 36 Q 110 8 175 32 L 175 72 Z" fill="#fde68a" opacity="0.7"/>
+            <path d="M 45 36 Q 110 8 175 32" fill="none" stroke="#b91c1c" stroke-width="2"/>
+            <line x1="25" y1="72" x2="205" y2="72" stroke="#334155" stroke-width="1.3" marker-end="url(#arrD)"/>
+            <line x1="30" y1="78" x2="30" y2="10" stroke="#334155" stroke-width="1.3" marker-end="url(#arrD)"/>
+            <text x="14" y="18" class="svg-sm">Fₓ</text><text x="206" y="75" class="svg-sm">x</text>
+            <text x="42" y="84" class="svg-sm">xᵢ</text><text x="170" y="84" class="svg-sm">x_f</text>
+            <text x="95" y="52" class="svg-sm">Work</text>
+          </svg>
+        </div>
+        <p style="font-size:0.84rem; margin:0.2rem 0 0.5rem;">El trabajo hecho por la componente <i>F<sub>x</sub></i> conforme la partícula se desplaza de <i>x<sub>i</sub></i> a <i>x<sub>f</sub></i> es igual al <b>área bajo la curva</b>.</p>
+        <ul>
+          <li><b>3. Teorema de Trabajo–Energía:</b> &nbsp; <i>W</i><sub>ext</sub> = ½<i>m v<sub>f</sub></i>² − ½<i>m v<sub>i</sub></i>²</li>
+          <li><b>4. Energía Potencial Gravitacional:</b> &nbsp; <i>U<sub>g</sub></i> = <i>m g y</i></li>
+          <li><b>5. Energía Potencial Elástica:</b> &nbsp; <i>U<sub>s</sub></i> = ½<i>k x</i>² &nbsp; (<i>k</i>: constante, <i>x</i>: estiramiento o compresión)</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <h3>Momento Lineal</h3>
+        <ul>
+          <li><b>1. Definición del Momento Lineal:</b><br><b>p</b> = <i>m</i><b>v</b> = <i>mv<sub>x</sub></i>î + <i>mv<sub>y</sub></i>ĵ + <i>mv<sub>z</sub></i>k̂</li>
+          <li><b>2. Cambio del Momento Lineal Total (Sistema Aislado):</b><br>Δ<b>p</b><sub>tot</sub> = <b>0</b></li>
+          <li><b>3. Impulso:</b><br><b>I</b> = ∫<sub><i>t<sub>i</sub></i></sub><sup><i>t<sub>f</sub></i></sup> ∑<b>F</b> <i>dt</i> = (∑<b>F</b>)<sub>avg</sub> Δ<i>t</i></li>
+          <li><b>4. Cambio del Momento Lineal Total (Sistema No Aislado):</b><br>Δ<b>p</b><sub>tot</sub> = <b>I</b></li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <h3>Colisiones en 1D</h3>
+        <p style="font-size:0.84rem; background:#f8fafc; border:1px solid #e2e8f0; padding:0.45rem 0.65rem; border-radius:5px; margin:0 0 0.5rem;">
+          <i>Nota:</i> Cualquier <i>v</i> que aparece en las fórmulas de abajo representa una <b>velocidad en 1D (con signo)</b>, no la magnitud de la velocidad (rapidez).
+        </p>
+        <ul>
+          <li><b>1. Perfectamente Inelástica:</b><br><i>m</i><sub>1</sub><i>v</i><sub>1<i>i</i></sub> + <i>m</i><sub>2</sub><i>v</i><sub>2<i>i</i></sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v<sub>f</sub></i></li>
+          <li><b>2. Elástica:</b>
+            <br><i>m</i><sub>1</sub><i>v</i><sub>1<i>i</i></sub> + <i>m</i><sub>2</sub><i>v</i><sub>2<i>i</i></sub> = <i>m</i><sub>1</sub><i>v</i><sub>1<i>f</i></sub> + <i>m</i><sub>2</sub><i>v</i><sub>2<i>f</i></sub>
+            <br>½<i>m</i><sub>1</sub><i>v</i><sub>1<i>i</i></sub>² + ½<i>m</i><sub>2</sub><i>v</i><sub>2<i>i</i></sub>² = ½<i>m</i><sub>1</sub><i>v</i><sub>1<i>f</i></sub>² + ½<i>m</i><sub>2</sub><i>v</i><sub>2<i>f</i></sub>²
+            <br><i>v</i><sub>1<i>i</i></sub> − <i>v</i><sub>2<i>i</i></sub> = −(<i>v</i><sub>1<i>f</i></sub> − <i>v</i><sub>2<i>f</i></sub>)
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 `;
